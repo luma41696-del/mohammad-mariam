@@ -89,7 +89,7 @@ button{font:inherit}
 /* -- Hero -- */
 .hero{position:relative;height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center}
 @supports (height:100svh){ .hero{height:100svh} }
-.hero-inner{position:relative;padding-top:calc(env(safe-area-inset-top) + 6.5vh);display:flex;flex-direction:column;align-items:center}
+.hero-inner{position:relative;padding-top:calc(env(safe-area-inset-top) + 5vh);display:flex;flex-direction:column;align-items:center}
 .hero-inner::before{content:'';position:absolute;z-index:-1;left:-22%;right:-22%;top:-4%;bottom:-16%;opacity:0;
   background:radial-gradient(closest-side, rgba(252,248,240,.94), rgba(252,248,240,.82) 50%, rgba(252,248,240,.45) 75%, rgba(252,248,240,0));transition:opacity 2.2s var(--ease) .6s}
 .play .hero-inner::before{opacity:1}
@@ -97,7 +97,7 @@ button{font:inherit}
 .hero-orn{width:150px;height:13px;color:var(--gold);opacity:0;transform:scaleX(0)}
 .names{margin:6px 0 0;font-family:var(--ruqaa);font-weight:700;line-height:1.05;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 0 10px rgba(252,248,240,.95)) drop-shadow(0 0 2px rgba(252,248,240,.9))}
 .name{
-  display:block;font-size:clamp(66px, 21vw, 116px);
+  display:block;font-size:clamp(60px, 19.5vw, 110px);
   -webkit-mask-image:linear-gradient(to left,#000 45%,transparent 55%);
           mask-image:linear-gradient(to left,#000 45%,transparent 55%);
   -webkit-mask-size:260% 100%;mask-size:260% 100%;
@@ -265,7 +265,7 @@ button{font:inherit}
   top:calc(14px + env(safe-area-inset-top));bottom:calc(14px + env(safe-area-inset-bottom));left:14px;right:14px;
   border:1px solid rgba(169,132,68,.55);transition:opacity .8s}
 .intro-frame::after{content:'';position:absolute;inset:5px;border:1px solid rgba(169,132,68,.28)}
-.intro-top{position:relative;z-index:2;text-align:center;margin-bottom:6vh;transition:opacity .7s, transform .9s var(--ease)}
+.intro-top{position:relative;z-index:2;text-align:center;margin-bottom:5vh;transition:opacity .7s, transform .9s var(--ease)}
 .intro-eyebrow{margin:0 0 10px;font-size:14px;font-weight:800;color:#8C6A32;text-shadow:var(--glow);display:flex;align-items:center;justify-content:center;gap:10px}
 .intro-eyebrow::before,.intro-eyebrow::after{content:'';width:28px;height:1px;background:var(--gold);opacity:.7}
 .intro-to{margin:0;font-size:23px;font-weight:700;color:#1F3328;padding:0 24px;text-shadow:var(--glow)}
@@ -376,3 +376,19 @@ button{font:inherit}
   .branch .sway,.bird img,.env-wrap,.seal-pulse,.btn::after,.ink,.intro-hint{animation:none}
   [data-r],.arch[data-reveal]{transition-duration:.01s;transition-delay:0s}
 }
+
+/* ============ Monogram ============ */
+.mono{display:block;width:auto;aspect-ratio:157/452;overflow:visible}
+.mono use{filter:drop-shadow(0 1px 0 rgba(255,253,246,.85)) drop-shadow(0 3px 5px rgba(110,80,35,.28))}
+.mono{-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 55%);mask-image:linear-gradient(to bottom,#000 45%,transparent 55%);
+  -webkit-mask-size:100% 260%;mask-size:100% 260%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0}
+@keyframes monoDraw{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.intro-mono{height:clamp(66px, 11vh, 100px);margin:0 auto 14px;animation:monoDraw 2s cubic-bezier(.45,.05,.3,1) .35s both}
+.card-mono{height:calc(var(--ew) * .15);margin-bottom:0}
+.card-mono use{filter:none}
+.hero-mono{height:clamp(52px, 7.4vh, 70px);margin:0 0 -2px;-webkit-mask-position:0 100%;mask-position:0 100%}
+.play .hero-mono{animation:monoDraw 1.6s cubic-bezier(.45,.05,.3,1) .5s forwards}
+.fin-mono{height:clamp(104px, 15vh, 140px);margin:-40px auto 16px}
+.fin-mono[data-r]{transform:translateY(-14px);-webkit-mask-position:0 100%;mask-position:0 100%;
+  transition:opacity .6s var(--ease) .3s, transform 1.2s var(--ease) .3s, -webkit-mask-position 2.2s cubic-bezier(.45,.05,.3,1) .4s, mask-position 2.2s cubic-bezier(.45,.05,.3,1) .4s}
+.in .fin-mono[data-r]{transform:none;-webkit-mask-position:0 0;mask-position:0 0}
