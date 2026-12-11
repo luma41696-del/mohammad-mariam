@@ -86,6 +86,7 @@
   function openInvite() {
     if (opened) return;
     opened = true;
+    enableTilt(true);
     initAudio();
     sfx(sfxOpen, 0.9);
     startMusic();
@@ -141,6 +142,37 @@
     }, { passive: true });
   }
 
+  /* ---------- Phone tilt: the garden follows the device like a mouse ---------- */
+  let g0 = null, b0 = null, tiltListening = false;
+  function onOrient(e) {
+    if (e.gamma == null || e.beta == null) return;
+    let g = e.gamma, b = e.beta;
+    const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+    if (ang === 90) { const t = g; g = b; b = -t; }
+    else if (ang === -90 || ang === 270) { const t = g; g = -b; b = t; }
+    if (g0 === null) { g0 = g; b0 = b; }
+    // the resting position slowly becomes "centre", so any way of holding the phone works
+    g0 = lerp(g0, g, 0.005); b0 = lerp(b0, b, 0.005);
+    mx = clamp((g - g0) / 18, -1, 1);
+    my = clamp((b - b0) / 18, -1, 1);
+  }
+  function listenTilt() {
+    if (tiltListening) return;
+    tiltListening = true;
+    window.addEventListener('deviceorientation', onOrient, { passive: true });
+  }
+  function enableTilt(fromGesture) {
+    if (fine || !('DeviceOrientationEvent' in window)) return;
+    // listen right away (Android sends data without asking; elsewhere it simply stays silent)
+    listenTilt();
+    const D = window.DeviceOrientationEvent;
+    if (fromGesture && typeof D.requestPermission === 'function') {
+      // iPhone: permission can only be asked from a tap — the envelope tap
+      D.requestPermission().catch(() => {});
+    }
+  }
+  enableTilt(false);
+
   const flights = [
     { el: $('#bird1'), dir: 1, y0: 0.52, y1: 0.12, amp: 0.05, trig: 0.09, dur: 5200, t0: 0, armed: true },
     { el: $('#bird2'), dir: -1, y0: 0.30, y1: 0.08, amp: 0.035, trig: 0.56, dur: 6400, t0: 0, armed: true },
@@ -164,8 +196,8 @@
 
   function layers(p, hk, now) {
     // background: cinematic pull-back on open, slow push-in while scrolling
-    const s = 1.03 + 0.15 * p + (1 - hk) * 0.09;
-    bg.style.transform = `translate3d(${smx * -8}px, ${-p * H * 0.035 + smy * -6}px, 0) scale(${s})`;
+    const s = 1.05 + 0.13 * p + (1 - hk) * 0.09;
+    bg.style.transform = `translate3d(${smx * -12}px, ${-p * H * 0.035 + smy * -10}px, 0) scale(${s})`;
 
     // day -> golden evening
     const dk = smooth(0.46, 0.76, p);
@@ -179,12 +211,12 @@
     const bx = -part * 34 - (1 - hk) * 45;
     const by = -part * 16 - (1 - hk) * 22;
     const br = -part * 9;
-    bL.style.transform = `translate3d(${bx}%, ${by}%, 0) rotate(${br}deg) translate(${smx * -14}px, ${smy * -10}px)`;
-    bR.style.transform = `translate3d(${-bx}%, ${by}%, 0) rotate(${-br}deg) translate(${smx * -14}px, ${smy * -10}px)`;
+    bL.style.transform = `translate3d(${bx}%, ${by}%, 0) rotate(${br + smx * -2}deg) translate(${smx * -26}px, ${smy * -18}px)`;
+    bR.style.transform = `translate3d(${-bx}%, ${by}%, 0) rotate(${-br + smx * -2}deg) translate(${smx * -26}px, ${smy * -18}px)`;
 
     // foreground flowers rise on open, sink while reading, frame the finale
     const fy = 28 + 42 * smooth(0.05, 0.28, p) - 70 * smooth(0.8, 0.98, p) + (1 - hk) * 40;
-    flowers.style.transform = `translate3d(-50%, ${fy}%, 0) translate(${smx * -22}px, ${smy * -8}px)`;
+    flowers.style.transform = `translate3d(-50%, ${fy}%, 0) translate(${smx * -34}px, ${smy * -14}px)`;
 
     birds(now, p);
   }
@@ -361,7 +393,11 @@
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     sp = lerp(sp, clamp(y / max, 0, 1), reduce ? 1 : 0.085);
     const hk = heroT0 ? 1 - Math.pow(1 - clamp((now - heroT0) / 2600, 0, 1), 3) : 0;
-    smx = lerp(smx, mx, 0.06); smy = lerp(smy, my, 0.06);
+    smx = lerp(smx, mx, 0.07); smy = lerp(smy, my, 0.07);
+    if (intro.isConnected) {
+      intro.style.setProperty('--tx', smx.toFixed(3));
+      intro.style.setProperty('--ty', smy.toFixed(3));
+    }
     layers(sp, hk, now);
     cardParallax(y);
     fx.step(now, dy, sp, vel);
