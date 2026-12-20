@@ -423,7 +423,9 @@
   $$('[data-reveal]').forEach((el) => io.observe(el));
 
   /* ---------- Countdown ---------- */
-  const EVENT_DAY = new Date('2026-12-29T00:00:00+03:00').getTime();
+  // Tuesday 29 Dec 2026, 4:00 PM Jordan time (UTC+3)
+  const EVENT_DAY = new Date('2026-12-29T16:00:00+03:00').getTime();
+  const DAY_END = new Date('2026-12-30T00:00:00+03:00').getTime();
   const cd = { D: $('#cdD'), H: $('#cdH'), M: $('#cdM'), S: $('#cdS') };
   const pad = (n) => String(n).padStart(2, '0');
   let cdTimer = 0;
@@ -431,7 +433,7 @@
     const now = Date.now();
     const d = EVENT_DAY - now;
     if (d <= 0) {
-      $('#cdTitle').textContent = now < EVENT_DAY + 864e5 ? 'اليوم يوم الفرح' : 'شكراً لمشاركتكم فرحتنا';
+      $('#cdTitle').textContent = now < DAY_END ? 'اليوم يوم الفرح' : 'شكراً لمشاركتكم فرحتنا';
       $('#countdown').classList.add('done');
       clearInterval(cdTimer);
       return;
@@ -450,7 +452,7 @@
   const EVT = {
     title: 'حفل خطوبة محمد ومريم',
     loc: 'قاعات الرياض للاحتفالات، شارع عمّان، السلط',
-    details: 'يسعدنا حضوركم حفل خطوبة محمد ومريم.\nالدعوة: ' + PAGE + '\nالموقع: ' + MAP,
+    details: 'يسعدنا حضوركم حفل خطوبة محمد ومريم، الساعة الرابعة عصراً.\nالدعوة: ' + PAGE + '\nالموقع: ' + MAP,
   };
   $('#calBtn').addEventListener('click', () => {
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -461,20 +463,21 @@
         'BEGIN:VEVENT',
         'UID:mohammad-mariam-20261229@invitation',
         'DTSTAMP:20261211T000000Z',
-        'DTSTART;VALUE=DATE:20261229',
-        'DTEND;VALUE=DATE:20261230',
+        'DTSTART:20261229T130000Z',
+        'DTEND:20261229T160000Z',
         'SUMMARY:' + esc(EVT.title),
         'LOCATION:' + esc(EVT.loc),
         'DESCRIPTION:' + esc(EVT.details),
         'URL:' + MAP,
-        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(EVT.title), 'TRIGGER:-PT15H', 'END:VALARM',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(EVT.title), 'TRIGGER:-P1D', 'END:VALARM',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(EVT.title), 'TRIGGER:-PT2H', 'END:VALARM',
         'END:VEVENT', 'END:VCALENDAR',
       ].join('\r\n');
       location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
     } else {
       const u = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
         + '&text=' + encodeURIComponent(EVT.title)
-        + '&dates=20261229/20261230'
+        + '&dates=20261229T130000Z/20261229T160000Z&ctz=Asia/Amman'
         + '&location=' + encodeURIComponent(EVT.loc)
         + '&details=' + encodeURIComponent(EVT.details);
       window.open(u, '_blank', 'noopener');
@@ -490,7 +493,7 @@
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400);
   }
   $('#shareBtn').addEventListener('click', async () => {
-    const text = 'يسعدنا دعوتكم لحضور حفل خطوبة محمد ومريم 🤍\nالثلاثاء 29 كانون الأول 2026 · قاعات الرياض للاحتفالات – السلط';
+    const text = 'يسعدنا دعوتكم لحضور حفل خطوبة محمد ومريم 🤍\nالثلاثاء 29 كانون الأول 2026 · الساعة الرابعة عصراً\nقاعات الرياض للاحتفالات – السلط';
     if (navigator.share) {
       try { await navigator.share({ title: document.title, text, url: PAGE }); } catch (e) { /* cancelled */ }
     } else if (navigator.clipboard) {

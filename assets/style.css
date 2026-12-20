@@ -87,7 +87,7 @@ button{font:inherit}
 .story{position:relative;z-index:2;width:var(--col);margin:0 auto}
 
 /* -- Hero -- */
-.hero{position:relative;height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero{position:relative;height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
 @supports (height:100svh){ .hero{height:100svh} }
 .hero-inner{position:relative;padding-top:calc(env(safe-area-inset-top) + 5vh);display:flex;flex-direction:column;align-items:center}
 .hero-inner::before{content:'';position:absolute;z-index:-1;left:-22%;right:-22%;top:-4%;bottom:-16%;opacity:0;
@@ -122,10 +122,11 @@ button{font:inherit}
 .occasion::before,.occasion::after{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .occasion::after{background:linear-gradient(270deg,transparent,var(--gold))}
 .hero .occasion,.hero-date{opacity:0;transform:translateY(10px)}
-.hero-date{margin:4px 0 0;padding:8px 18px;border-radius:99px;font-size:16px;font-weight:700;color:#1F3328;display:flex;align-items:center;gap:10px;
+.hero-date{margin:4px 0 0;padding:8px 16px;border-radius:99px;font-size:16px;font-weight:700;color:#1F3328;display:flex;align-items:center;gap:9px;
   background:rgba(252,248,240,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(169,132,68,.4)}
 .hero-date i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
 .hero-date span{letter-spacing:.06em}
+.hero-date b{font-weight:800;color:#5E1320;white-space:nowrap}
 
 .scroll-cue{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0}
 .scroll-cue span{font-size:12px;font-weight:500;color:var(--forest);background:rgba(251,247,239,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:7px 16px;border-radius:99px;box-shadow:0 0 0 1px rgba(169,132,68,.35)}
@@ -190,7 +191,9 @@ button{font:inherit}
 .names-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 0;font-family:var(--ruqaa);font-weight:700;font-size:clamp(42px, 12.5vw, 58px);color:var(--forest)}
 .ruqaa{line-height:1.55;padding-bottom:.06em}
 .rings.sm{width:44px;height:29px;color:var(--gold);flex:none;margin-top:8px}
-.sig{margin:4px 0 0;font-size:14px;font-weight:500;color:var(--gold);letter-spacing:.18em}
+.sig{margin:4px 0 0;font-size:14px;font-weight:500;color:var(--gold);display:flex;flex-direction:column;align-items:center;gap:4px}
+.sig span{letter-spacing:.18em}
+.sig b{font-size:15px;font-weight:700;color:var(--forest);letter-spacing:0}
 
 /* date */
 .date-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:4px 0 0}
@@ -199,6 +202,8 @@ button{font:inherit}
 .d-day{font-size:84px;font-weight:300;line-height:1;color:var(--wine);padding:0 2px;
   background:linear-gradient(170deg,#8E2A38,#5E1520);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .cd-title{margin:0 0 14px;font-size:14px;color:var(--ink-soft)}
+.d-time{margin:18px 0 0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:19px;font-weight:700;color:var(--wine)}
+.d-time svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);direction:rtl}
 .countdown div{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
 .countdown div+div::before{content:'';position:absolute;right:0;top:14%;height:60%;width:1px;background:rgba(169,132,68,.45)}
@@ -302,7 +307,9 @@ button{font:inherit}
 .card-small{font-size:12px;font-weight:700;color:var(--gold)}
 .card-names{display:flex;align-items:center;gap:6px;font-family:var(--ruqaa);font-weight:700;font-size:calc(var(--ew) * .085);color:var(--forest);line-height:1.5}
 .rings.xs{width:calc(var(--ew) * .07);height:auto;aspect-ratio:72/46;color:var(--gold);margin-top:6px}
-.card-date{font-size:11px;font-weight:500;color:var(--ink-soft);letter-spacing:.16em}
+.card-date{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:500;color:var(--ink-soft)}
+.card-date span{letter-spacing:.16em}
+.card-date b{font-size:11px;font-weight:700;color:var(--wine)}
 
 .env-front{position:absolute;inset:0;z-index:3;border-radius:7px;overflow:hidden;pointer-events:none;filter:drop-shadow(0 -1px 1.5px rgba(90,65,35,.28))}
 .env-front span{position:absolute;inset:0}
