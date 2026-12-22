@@ -452,7 +452,7 @@
   const EVT = {
     title: 'حفل خطوبة محمد ومريم',
     loc: 'قاعات الرياض للاحتفالات، شارع عمّان، السلط',
-    details: 'يسعدنا حضوركم حفل خطوبة محمد ومريم.\nالتجمّع: الساعة 4 عصراً\nالحفل: من 5 إلى 7 مساءً\nملاحظة: ممنوع اصطحاب الأطفال\nالدعوة: ' + PAGE + '\nالموقع: ' + MAP,
+    details: 'يسعدنا حضوركم حفل خطوبة محمد ومريم.\nتجمّع الجاهة: الساعة 4 عصراً\nالحفل: من 5 إلى 7 مساءً\nملاحظة: ممنوع اصطحاب الأطفال\nالدعوة: ' + PAGE + '\nالموقع: ' + MAP,
   };
   $('#calBtn').addEventListener('click', () => {
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -493,7 +493,7 @@
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400);
   }
   $('#shareBtn').addEventListener('click', async () => {
-    const text = 'يسعدنا دعوتكم لحضور حفل خطوبة محمد ومريم 🤍\nالثلاثاء 29 كانون الأول 2026\nالتجمّع 4 عصراً · الحفل من 5 إلى 7 مساءً\nقاعات الرياض للاحتفالات – السلط\nملاحظة: ممنوع اصطحاب الأطفال';
+    const text = 'يسعدنا دعوتكم لحضور حفل خطوبة محمد ومريم 🤍\nالثلاثاء 29 كانون الأول 2026\nتجمّع الجاهة 4 عصراً · الحفل من 5 إلى 7 مساءً\nقاعات الرياض للاحتفالات – السلط\nملاحظة: ممنوع اصطحاب الأطفال';
     if (navigator.share) {
       try { await navigator.share({ title: document.title, text, url: PAGE }); } catch (e) { /* cancelled */ }
     } else if (navigator.clipboard) {

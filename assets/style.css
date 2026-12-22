@@ -129,6 +129,7 @@ button{font:inherit}
 .hero-date b{font-weight:800;color:#5E1320;white-space:nowrap}
 .hero-times{margin-top:8px;font-size:15px}
 .hero-date.hero-times span{letter-spacing:0;white-space:nowrap}
+@media (max-width:380px){.hero-times{font-size:14px;gap:7px;padding:8px 12px}}
 
 .scroll-cue{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0}
 .scroll-cue span{font-size:12px;font-weight:500;color:var(--forest);background:rgba(251,247,239,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:7px 16px;border-radius:99px;box-shadow:0 0 0 1px rgba(169,132,68,.35)}
