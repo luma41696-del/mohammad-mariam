@@ -127,9 +127,11 @@ button{font:inherit}
 .hero-date i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
 .hero-date span{letter-spacing:.06em}
 .hero-date b{font-weight:800;color:#5E1320;white-space:nowrap}
-.hero-times{margin-top:8px;font-size:15px}
-.hero-date.hero-times span{letter-spacing:0;white-space:nowrap}
-@media (max-width:380px){.hero-times{font-size:14px;gap:7px;padding:8px 12px}}
+.hero-times{margin-top:9px;padding:9px 4px 8px;border-radius:18px;gap:0;font-size:14px}
+.hero-date.hero-times span{letter-spacing:0;white-space:nowrap;display:flex;flex-direction:column;align-items:center;padding:0 15px;line-height:1.4}
+.hero-times span+span{border-inline-start:1px solid rgba(169,132,68,.5)}
+.hero-times b{font-size:20px;line-height:1.25}
+@media (max-width:380px){.hero-date.hero-times span{padding:0 12px}}
 
 .scroll-cue{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0}
 .scroll-cue span{font-size:12px;font-weight:500;color:var(--forest);background:rgba(251,247,239,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:7px 16px;border-radius:99px;box-shadow:0 0 0 1px rgba(169,132,68,.35)}
@@ -206,14 +208,12 @@ button{font:inherit}
 .d-day{font-size:84px;font-weight:300;line-height:1;color:var(--wine);padding:0 2px;
   background:linear-gradient(170deg,#8E2A38,#5E1520);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .cd-title{margin:0 0 14px;font-size:14px;color:var(--ink-soft)}
-.times{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 0}
+.times{display:grid;grid-template-columns:1.15fr .95fr 1.1fr;margin:18px 0 0}
 .times>div{display:flex;flex-direction:column;align-items:center;gap:2px}
 .times>div+div{border-inline-start:1px solid rgba(169,132,68,.5)}
-.times span{font-size:15px;font-weight:700;color:var(--forest)}
-.times b{font-size:30px;font-weight:700;line-height:1.25;color:var(--wine)}
+.times span{white-space:nowrap;font-size:14px;font-weight:700;color:var(--forest)}
+.times b{font-size:27px;font-weight:700;line-height:1.25;color:var(--wine)}
 .times small{font-size:14px;font-weight:500;color:var(--ink-soft)}
-.until{margin:12px 0 0;font-size:15px;font-weight:500;color:var(--forest)}
-.until b{font-weight:700;color:var(--wine)}
 .note{margin:18px auto 0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;color:var(--wine)}
 .note.on-time{color:var(--forest)}
 .note.on-time svg{stroke:var(--gold);stroke-linejoin:round}
