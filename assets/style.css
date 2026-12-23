@@ -212,6 +212,8 @@ button{font:inherit}
 .times span{font-size:15px;font-weight:700;color:var(--forest)}
 .times b{font-size:30px;font-weight:700;line-height:1.25;color:var(--wine)}
 .times small{font-size:14px;font-weight:500;color:var(--ink-soft)}
+.until{margin:12px 0 0;font-size:15px;font-weight:500;color:var(--forest)}
+.until b{font-weight:700;color:var(--wine)}
 .note{margin:18px auto 0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;color:var(--wine)}
 .note.on-time{color:var(--forest)}
 .note.on-time svg{stroke:var(--gold);stroke-linejoin:round}
