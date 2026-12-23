@@ -423,8 +423,8 @@
   $$('[data-reveal]').forEach((el) => io.observe(el));
 
   /* ---------- Countdown ---------- */
-  // Guests gather Tuesday 29 Dec 2026, 4:00 PM Jordan time (UTC+3); the party runs 5-7 PM
-  const EVENT_DAY = new Date('2026-12-29T16:00:00+03:00').getTime();
+  // Guests gather Tuesday 29 Dec 2026, 4:30 PM Jordan time (UTC+3); entry is at 5:00 PM
+  const EVENT_DAY = new Date('2026-12-29T16:30:00+03:00').getTime();
   const DAY_END = new Date('2026-12-30T00:00:00+03:00').getTime();
   const cd = { D: $('#cdD'), H: $('#cdH'), M: $('#cdM'), S: $('#cdS') };
   const pad = (n) => String(n).padStart(2, '0');
@@ -452,7 +452,7 @@
   const EVT = {
     title: 'حفل خطوبة محمد ومريم',
     loc: 'قاعات الرياض للاحتفالات، شارع عمّان، السلط',
-    details: 'يسعدنا حضوركم حفل خطوبة محمد ومريم.\nتجمّع الجاهة: الساعة 4 عصراً\nالحفل: من 5 إلى 7 مساءً\nملاحظة: ممنوع اصطحاب الأطفال\nالدعوة: ' + PAGE + '\nالموقع: ' + MAP,
+    details: 'يسعدنا حضوركم حفل خطوبة محمد ومريم.\nتجمّع الجاهة: الساعة 4:30 عصراً\nالدخول: الساعة 5:00 مساءً\nنرجو الالتزام والحضور بالموعد\nملاحظة: ممنوع اصطحاب الأطفال\nالدعوة: ' + PAGE + '\nالموقع: ' + MAP,
   };
   $('#calBtn').addEventListener('click', () => {
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -463,7 +463,7 @@
         'BEGIN:VEVENT',
         'UID:mohammad-mariam-20261229@invitation',
         'DTSTAMP:20261211T000000Z',
-        'DTSTART:20261229T130000Z',
+        'DTSTART:20261229T133000Z',
         'DTEND:20261229T160000Z',
         'SUMMARY:' + esc(EVT.title),
         'LOCATION:' + esc(EVT.loc),
@@ -477,7 +477,7 @@
     } else {
       const u = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
         + '&text=' + encodeURIComponent(EVT.title)
-        + '&dates=20261229T130000Z/20261229T160000Z&ctz=Asia/Amman'
+        + '&dates=20261229T133000Z/20261229T160000Z&ctz=Asia/Amman'
         + '&location=' + encodeURIComponent(EVT.loc)
         + '&details=' + encodeURIComponent(EVT.details);
       window.open(u, '_blank', 'noopener');
@@ -493,7 +493,7 @@
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400);
   }
   $('#shareBtn').addEventListener('click', async () => {
-    const text = 'يسعدنا دعوتكم لحضور حفل خطوبة محمد ومريم 🤍\nالثلاثاء 29 كانون الأول 2026\nتجمّع الجاهة 4 عصراً · الحفل من 5 إلى 7 مساءً\nقاعات الرياض للاحتفالات – السلط\nملاحظة: ممنوع اصطحاب الأطفال';
+    const text = 'يسعدنا دعوتكم لحضور حفل خطوبة محمد ومريم 🤍\nالثلاثاء 29 كانون الأول 2026\nتجمّع الجاهة 4:30 عصراً · الدخول 5:00 مساءً\nقاعات الرياض للاحتفالات – السلط\nنرجو الالتزام والحضور بالموعد\nملاحظة: ممنوع اصطحاب الأطفال';
     if (navigator.share) {
       try { await navigator.share({ title: document.title, text, url: PAGE }); } catch (e) { /* cancelled */ }
     } else if (navigator.clipboard) {

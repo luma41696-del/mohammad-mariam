@@ -206,14 +206,16 @@ button{font:inherit}
 .d-day{font-size:84px;font-weight:300;line-height:1;color:var(--wine);padding:0 2px;
   background:linear-gradient(170deg,#8E2A38,#5E1520);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .cd-title{margin:0 0 14px;font-size:14px;color:var(--ink-soft)}
-.times{display:grid;grid-template-columns:1fr 1.35fr;margin:18px 0 0}
+.times{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 0}
 .times>div{display:flex;flex-direction:column;align-items:center;gap:2px}
 .times>div+div{border-inline-start:1px solid rgba(169,132,68,.5)}
 .times span{font-size:15px;font-weight:700;color:var(--forest)}
 .times b{font-size:30px;font-weight:700;line-height:1.25;color:var(--wine)}
-.times b i{font-style:normal;font-size:16px;font-weight:500;color:var(--ink-soft);margin:0 3px}
 .times small{font-size:14px;font-weight:500;color:var(--ink-soft)}
 .note{margin:18px auto 0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;color:var(--wine)}
+.note.on-time{color:var(--forest)}
+.note.on-time svg{stroke:var(--gold);stroke-linejoin:round}
+.on-time+.note{margin-top:9px}
 .note svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);direction:rtl}
 .countdown div{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
