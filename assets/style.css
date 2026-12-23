@@ -97,7 +97,7 @@ button{font:inherit}
 .hero-orn{width:150px;height:13px;color:var(--gold);opacity:0;transform:scaleX(0)}
 .names{margin:6px 0 0;font-family:var(--ruqaa);font-weight:700;line-height:1.05;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 0 10px rgba(252,248,240,.95)) drop-shadow(0 0 2px rgba(252,248,240,.9))}
 .name{
-  display:block;font-size:clamp(60px, 19.5vw, 110px);
+  display:block;font-size:clamp(60px, 19.5vw, 110px);margin:-.18em 0; /* room for the tall strokes, same layout */
   -webkit-mask-image:linear-gradient(to left,#000 45%,transparent 55%);
           mask-image:linear-gradient(to left,#000 45%,transparent 55%);
   -webkit-mask-size:260% 100%;mask-size:260% 100%;
@@ -106,7 +106,7 @@ button{font:inherit}
   filter:blur(6px);transform:translateY(10px);
 }
 .ink{
-  display:inline-block;padding:.08em .18em .28em;
+  display:inline-block;padding:.26em .18em .46em;
   background:linear-gradient(105deg, var(--forest) 0 40%, #b99350 46%, #f6e7c0 50%, #b99350 54%, var(--forest) 60% 100%);
   background-size:330% 100%;background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -388,6 +388,34 @@ button{font:inherit}
 .music-btn.off span{animation-play-state:paused;transform:scaleY(.25)}
 @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 
+/* ============ Location button (stays in the corner) ============ */
+.loc-btn{
+  position:fixed;z-index:30;
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  right:calc(50% - var(--col) / 2 + 14px);
+  width:54px;display:flex;flex-direction:column;align-items:center;gap:9px;
+  text-decoration:none;opacity:0;pointer-events:none;transform:scale(.8);
+  transition:opacity .8s, transform .8s var(--ease);-webkit-tap-highlight-color:transparent;
+}
+.loc-btn.show{opacity:1;pointer-events:auto;transform:none}
+.loc-pill{
+  position:relative;width:54px;height:54px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:#FBF7EF;background:linear-gradient(145deg,#8A2735,#6E1A26 60%,#5A131E);
+  box-shadow:0 0 0 2.5px #FBF7EF, 0 0 0 3.5px rgba(169,132,68,.7), 0 12px 22px -6px rgba(50,15,20,.6);transition:transform .25s var(--ease);
+}
+.loc-pill svg{width:23px;height:23px;color:var(--gold-l)}
+.loc-pill b{font-size:12.5px;font-weight:700;line-height:1.1}
+.loc-pill::before{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid #FBF7EF;opacity:0;animation:locPulse 3.2s ease-out infinite}
+.loc-arrow{width:22px;height:26px;overflow:visible;animation:locPoint 3.2s ease-in-out infinite}
+.loc-arrow path{fill:none;stroke:var(--wine);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.loc-arrow .halo{stroke:#FBF7EF;stroke-width:7.5}
+.loc-btn:active .loc-pill{transform:scale(.94)}
+.loc-btn:focus-visible{outline:0}
+.loc-btn:focus-visible .loc-pill{outline:2px solid var(--gold);outline-offset:4px}
+@keyframes locPulse{0%{transform:scale(1);opacity:.75}45%,100%{transform:scale(1.42);opacity:0}}
+@keyframes locPoint{0%,60%,100%{transform:translateY(0)}12%,36%{transform:translateY(-10px)}24%,48%{transform:translateY(2px)}}
+@media (max-width:380px){.loc-btn{right:calc(50% - var(--col) / 2 + 10px);width:50px}.loc-pill{width:50px;height:50px}}
+
 /* ============ Toast ============ */
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,20px);opacity:0;
   background:rgba(45,70,54,.94);color:#FBF7EF;font-size:14px;padding:12px 20px;border-radius:99px;transition:.5s var(--ease);pointer-events:none}
@@ -395,7 +423,7 @@ button{font:inherit}
 
 /* ============ Reduced motion ============ */
 @media (prefers-reduced-motion: reduce){
-  .branch .sway,.bird img,.env-wrap,.seal-pulse,.btn::after,.ink,.intro-hint{animation:none}
+  .branch .sway,.bird img,.env-wrap,.seal-pulse,.btn::after,.ink,.intro-hint,.loc-pill::before,.loc-arrow{animation:none}
   [data-r],.arch[data-reveal]{transition-duration:.01s;transition-delay:0s}
 }
 

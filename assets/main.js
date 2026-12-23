@@ -20,6 +20,7 @@
   const sfxOpen = $('#sfxOpen');
   const sfxShimmer = $('#sfxShimmer');
   const musicBtn = $('#musicBtn');
+  const locBtn = $('#locBtn');
 
   /* ---------- Personal guest line:  ?to=الاسم ---------- */
   const guest = (new URLSearchParams(location.search).get('to') || '').replace(/\s+/g, ' ').trim().slice(0, 40);
@@ -96,6 +97,7 @@
     setTimeout(() => sfx(sfxShimmer, 0.55), 1100);
     setTimeout(() => {
       intro.classList.add('zoom');
+      locBtn.classList.add('show');
       hero.classList.add('play');
       heroT0 = performance.now();
     }, 2450);
