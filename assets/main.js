@@ -450,6 +450,8 @@
 
   /* ---------- Add to calendar ---------- */
   const PAGE = location.origin + location.pathname;
+  // a fresh address, so WhatsApp reads the preview again instead of showing an older saved one
+  const SHARE_URL = PAGE + '?29-12';
   const MAP = 'https://maps.app.goo.gl/64TyT4hiNnzxsX2H8';
   const EVT = {
     title: 'حفل خطوبة محمد ومريم',
@@ -497,12 +499,12 @@
   $('#shareBtn').addEventListener('click', async () => {
     const text = 'يسعدنا دعوتكم لحضور حفل خطوبة محمد ومريم 🤍\nالثلاثاء 29 كانون الأول 2026\nتجمّع الجاهة 4:30 عصراً · الدخول 5:00 · نهاية الحفل 7:00 مساءً\nقاعات الرياض للاحتفالات – السلط\nنرجو الالتزام والحضور بالموعد\nملاحظة: ممنوع اصطحاب الأطفال';
     if (navigator.share) {
-      try { await navigator.share({ title: document.title, text, url: PAGE }); } catch (e) { /* cancelled */ }
+      try { await navigator.share({ title: document.title, text, url: SHARE_URL }); } catch (e) { /* cancelled */ }
     } else if (navigator.clipboard) {
-      try { await navigator.clipboard.writeText(text + '\n' + PAGE); toast('تم نسخ رابط الدعوة'); }
-      catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + PAGE), '_blank', 'noopener'); }
+      try { await navigator.clipboard.writeText(text + '\n' + SHARE_URL); toast('تم نسخ رابط الدعوة'); }
+      catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + SHARE_URL), '_blank', 'noopener'); }
     } else {
-      window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + PAGE), '_blank', 'noopener');
+      window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + SHARE_URL), '_blank', 'noopener');
     }
   });
 })();
